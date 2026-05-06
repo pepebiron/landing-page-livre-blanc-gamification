@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gamification & Salons — Perrine Biron</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#1A3A5C;--navy2:#1E4570;--orange:#E8521A;--orange2:#FF6B35;
+  --cream:#F8F7F4;--gray:#F3F4F6;--mid:#6B7280;--white:#fff;
+  --fd:'Syne',sans-serif;--fb:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--fb);background:var(--cream);color:var(--navy);overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:var(--orange);border-radius:2px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(26,58,92,0.97);backdrop-filter:blur(12px);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(232,82,26,0.25);}
+.nav-logo{font-family:var(--fd);font-size:1rem;color:#fff;font-weight:800;letter-spacing:-0.02em;text-decoration:none;}
+.nav-logo span{color:var(--orange);}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{font-size:0.76rem;color:rgba(255,255,255,0.65);text-decoration:none;letter-spacing:0.05em;text-transform:uppercase;transition:color 0.2s;font-weight:500;}
+.nav-links a:hover{color:var(--orange);}
+.nav-cta{background:var(--orange);color:#fff;padding:8px 20px;border-radius:4px;font-size:0.78rem;font-weight:500;text-decoration:none;transition:background 0.2s;white-space:nowrap;}
+.nav-cta:hover{background:var(--orange2);}
+@media(max-width:860px){.nav-links{display:none;}.nav-links.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--navy);padding:1.5rem 2rem;gap:1.25rem;border-bottom:1px solid rgba(232,82,26,0.2);}}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{width:24px;height:2px;background:#fff;border-radius:1px;}
+@media(max-width:860px){.hamburger{display:flex;}}
+
+/* HERO */
+#hero{min-height:100vh;background:var(--navy);display:flex;align-items:center;padding:100px 2rem 60px;position:relative;overflow:hidden;}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(248,247,244,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(248,247,244,0.06) 1px,transparent 1px);background-size:60px 60px;}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;width:100%;max-width:1100px;margin:0 auto;position:relative;z-index:1;}
+@media(max-width:768px){.hero-inner{grid-template-columns:1fr;gap:2.5rem;}}
+.badge-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(232,82,26,0.15);border:1px solid rgba(232,82,26,0.4);color:var(--orange);padding:6px 16px;border-radius:999px;font-size:0.73rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:1.75rem;width:fit-content;}
+.dot-pulse{width:6px;height:6px;background:var(--orange);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(1.5)}}
+h1.hero-title{font-family:var(--fd);font-size:clamp(2rem,4.5vw,3.6rem);color:#fff;font-weight:800;line-height:1.05;letter-spacing:-0.03em;margin-bottom:1.5rem;}
+h1.hero-title .accent{color:var(--orange);}
+h1.hero-title .dim{display:block;color:rgba(255,255,255,0.55);font-size:0.6em;margin-top:0.3em;}
+.hero-sub{font-size:1rem;color:rgba(255,255,255,0.6);line-height:1.75;max-width:520px;margin-bottom:2.5rem;font-weight:300;}
+.btn-o{background:var(--orange);color:#fff;padding:12px 28px;border-radius:8px;font-weight:500;font-size:0.9rem;text-decoration:none;border:none;cursor:pointer;font-family:var(--fb);transition:background 0.2s,transform 0.1s;display:inline-block;}
+.btn-o:hover{background:var(--orange2);transform:translateY(-1px);}
+.btn-ghost{background:transparent;color:rgba(255,255,255,0.7);padding:12px 28px;border-radius:8px;font-weight:500;font-size:0.9rem;cursor:pointer;border:1px solid rgba(255,255,255,0.2);font-family:var(--fb);transition:all 0.2s;}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.5);color:#fff;}
+.form-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:2rem;}
+.form-card h3{color:#fff;font-size:1.1rem;font-weight:500;margin-bottom:0.4rem;}
+.form-card p{color:rgba(255,255,255,0.45);font-size:0.8rem;margin-bottom:1.5rem;}
+.fg{margin-bottom:0.85rem;}
+.fg input{width:100%;padding:12px 16px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);border-radius:8px;color:#fff;font-size:0.88rem;font-family:var(--fb);transition:border-color 0.2s;}
+.fg input::placeholder{color:rgba(255,255,255,0.3);}
+.fg input:focus{outline:none;border-color:var(--orange);}
+.btn-full{width:100%;padding:13px;background:var(--orange);color:#fff;border:none;border-radius:8px;font-size:0.92rem;font-weight:500;cursor:pointer;font-family:var(--fb);transition:background 0.2s;}
+.btn-full:hover{background:var(--orange2);}
+.form-note{font-size:0.7rem;color:rgba(255,255,255,0.3);margin-top:0.75rem;text-align:center;}
+.metrics-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:5rem;border-top:1px solid rgba(255,255,255,0.1);padding-top:2.5rem;max-width:1100px;margin-left:auto;margin-right:auto;position:relative;z-index:1;}
+@media(max-width:600px){.metrics-bar{grid-template-columns:repeat(2,1fr);gap:1rem;}}
+.metric{text-align:center;padding:0 1rem;position:relative;}
+.metric+.metric::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);height:36px;width:1px;background:rgba(255,255,255,0.1);}
+@media(max-width:600px){.metric::before{display:none;}}
+.mnum{font-family:var(--fd);font-size:2rem;font-weight:800;color:var(--orange);display:block;}
+.mlabel{font-size:0.76rem;color:rgba(255,255,255,0.45);line-height:1.4;}
+
+/* SECTIONS */
+section{padding:6rem 2rem;}
+.ctr{max-width:1100px;margin:0 auto;}
+.stag{display:inline-block;font-size:0.69rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--orange);font-weight:500;margin-bottom:0.9rem;padding:4px 12px;border:1px solid rgba(232,82,26,0.3);border-radius:999px;}
+.stitle{font-family:var(--fd);font-size:clamp(1.7rem,3.2vw,2.6rem);font-weight:800;color:var(--navy);line-height:1.1;letter-spacing:-0.03em;margin-bottom:0.9rem;}
+.stitle .u{text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:6px;}
+.ssub{font-size:0.97rem;color:var(--mid);line-height:1.7;max-width:540px;margin-bottom:2.5rem;}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.rv.on{opacity:1;transform:translateY(0);}
+.d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}.d3{transition-delay:0.3s;}.d4{transition-delay:0.4s;}
+
+/* SECTION PROBLEME */
+#probleme{background:var(--white);}
+.prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+@media(max-width:768px){.prob-grid{grid-template-columns:1fr;gap:2rem;}}
+.prob-list{list-style:none;display:flex;flex-direction:column;gap:0.85rem;}
+.prob-item{display:flex;align-items:flex-start;gap:0.9rem;padding:1rem 1.2rem;background:var(--cream);border-radius:10px;border-left:3px solid transparent;transition:border-color 0.2s,transform 0.2s;}
+.prob-item:hover{border-left-color:var(--orange);transform:translateX(4px);}
+.picon{width:26px;height:26px;min-width:26px;background:#fee2e2;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:#dc2626;font-weight:700;}
+.ptxt strong{display:block;font-size:0.87rem;font-weight:500;color:var(--navy);margin-bottom:2px;}
+.ptxt span{font-size:0.77rem;color:var(--mid);line-height:1.5;}
+.qcard{margin-top:2.5rem;background:#FFF4EE;border-left:4px solid var(--orange);border-radius:0 10px 10px 0;padding:1.2rem 1.4rem;}
+.qcard p{font-style:italic;font-size:0.88rem;color:var(--navy);line-height:1.7;margin-bottom:0.5rem;}
+.qcard cite{font-size:0.74rem;color:var(--mid);font-style:normal;}
+
+/* QUIZ */
+#quiz{background:var(--navy);position:relative;overflow:hidden;}
+.qwrap{max-width:700px;margin:0 auto;position:relative;z-index:1;}
+.qhdr{text-align:center;margin-bottom:2.5rem;}
+.qhdr .stitle{color:#fff;}
+.qhdr .ssub{color:rgba(255,255,255,0.5);margin:0 auto;}
+.prog-wrap{margin-bottom:2rem;}
+.prog-meta{display:flex;justify-content:space-between;font-size:0.74rem;color:rgba(255,255,255,0.4);margin-bottom:8px;}
+.prog-track{height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--orange);border-radius:2px;transition:width 0.4s ease;width:0%;}
+.quiz-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:2.5rem;display:none;}
+.quiz-card.active{display:block;animation:fadeUp 0.3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.quiz-q{font-size:1.1rem;font-weight:500;color:#fff;margin-bottom:1.75rem;line-height:1.55;}
+.qnum{color:var(--orange);font-family:var(--fd);font-size:0.76rem;display:block;margin-bottom:0.5rem;letter-spacing:0.05em;}
+.opts{display:flex;flex-direction:column;gap:0.7rem;}
+.opt{padding:1rem 1.2rem;border:1px solid rgba(255,255,255,0.14);border-radius:10px;color:rgba(255,255,255,0.75);font-size:0.88rem;cursor:pointer;transition:all 0.2s;text-align:left;background:transparent;font-family:var(--fb);}
+.opt:hover{border-color:var(--orange);color:#fff;background:rgba(232,82,26,0.1);}
+.opt.sel{border-color:var(--orange);background:rgba(232,82,26,0.2);color:#fff;}
+#qresult{display:none;text-align:center;}
+#qresult.show{display:block;animation:fadeUp 0.4s ease;}
+.ring-wrap{width:120px;height:120px;margin:0 auto 1.5rem;position:relative;}
+.ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:rgba(255,255,255,0.1);stroke-width:8;}
+.ring-fg{fill:none;stroke:var(--orange);stroke-width:8;stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset 1s ease 0.2s;}
+.ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--fd);font-size:1.9rem;font-weight:800;color:#fff;}
+.ring-label small{font-size:0.68rem;color:rgba(255,255,255,0.45);font-family:var(--fb);font-weight:400;}
+.rlevel{font-size:0.73rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--orange);margin-bottom:0.6rem;font-weight:500;}
+.rtitle{font-family:var(--fd);font-size:1.5rem;color:#fff;font-weight:800;margin-bottom:0.9rem;}
+.rtext{font-size:0.92rem;color:rgba(255,255,255,0.6);line-height:1.75;max-width:480px;margin:0 auto 2rem;}
+.ract{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+
+/* AECF */
+#aecf{background:var(--cream);}
+.aecf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:0.5rem;}
+@media(max-width:900px){.aecf-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:500px){.aecf-grid{grid-template-columns:1fr;}}
+.acard{background:var(--navy);border-radius:16px;padding:2rem 1.5rem;position:relative;overflow:hidden;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;border:2px solid transparent;}
+.acard:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(26,58,92,0.25);border-color:var(--orange);}
+.acard-bg{font-family:var(--fd);font-size:5rem;font-weight:800;color:rgba(255,255,255,0.05);position:absolute;top:-0.5rem;right:0.75rem;line-height:1;pointer-events:none;}
+.aicon{font-size:1.7rem;margin-bottom:0.9rem;display:block;}
+.aname{font-family:var(--fd);font-size:1.35rem;font-weight:800;color:var(--orange);margin-bottom:0.4rem;}
+.aobj{font-size:0.8rem;color:rgba(255,255,255,0.58);line-height:1.6;margin-bottom:1rem;}
+.akpi{font-size:0.73rem;color:rgba(255,255,255,0.32);padding-top:0.9rem;border-top:1px solid rgba(255,255,255,0.08);}
+.akpi strong{color:var(--orange);}
+
+/* CATALOGUE */
+#catalogue{background:var(--gray);}
+.fbar{display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+.fbtn{padding:7px 18px;border-radius:999px;font-size:0.77rem;font-weight:500;border:1.5px solid var(--navy);color:var(--navy);background:transparent;cursor:pointer;transition:all 0.2s;font-family:var(--fb);}
+.fbtn:hover,.fbtn.active{background:var(--navy);color:#fff;}
+.fbtn[data-f="Engager"].active{background:#0F6E56;border-color:#0F6E56;}
+.fbtn[data-f="Convertir"].active{background:#993C1D;border-color:#993C1D;}
+.fbtn[data-f="Fidéliser"].active{background:#185FA5;border-color:#185FA5;}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:1rem;}
+.mcard{background:#fff;border-radius:14px;padding:1.5rem;border:1px solid #e5e7eb;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;position:relative;overflow:hidden;}
+.mcard:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(26,58,92,0.12);}
+.mcard.hidden{display:none;}
+.mfront,.mback{transition:opacity 0.2s;}
+.mback{display:none;}
+.mcard:hover .mfront{display:none;}
+.mcard:hover .mback{display:block;animation:fadeUp 0.2s;}
+.mico{font-size:2rem;margin-bottom:0.7rem;display:block;}
+.mname{font-size:0.93rem;font-weight:500;color:var(--navy);margin-bottom:0.45rem;}
+.mbadge{display:inline-block;font-size:0.63rem;padding:2px 9px;border-radius:999px;font-weight:500;margin-bottom:0.45rem;}
+.bA{background:#EBF2FA;color:#1A3A5C;}.bE{background:#E1F5EE;color:#0F6E56;}
+.bC{background:#FAECE7;color:#993C1D;}.bF{background:#E6F1FB;color:#185FA5;}
+.bAE{background:#f3f4f6;color:#374151;}
+.mbudget{font-size:0.71rem;color:var(--mid);}
+.mbenefit{font-size:0.77rem;color:var(--mid);line-height:1.5;margin-top:0.4rem;}
+.mbt{font-size:0.8rem;font-weight:500;color:var(--navy);margin-bottom:0.45rem;}
+.mex{font-size:0.77rem;color:var(--mid);line-height:1.6;}
+
+/* ROI */
+#roi{background:var(--navy);position:relative;overflow:hidden;}
+.roi-hdr{text-align:center;margin-bottom:3rem;}
+.roi-hdr .stitle{color:#fff;}
+.roi-hdr .ssub{color:rgba(255,255,255,0.5);margin:0 auto;}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:3rem;}
+@media(max-width:600px){.sliders{grid-template-columns:1fr;}}
+.slg label{display:block;font-size:0.8rem;color:rgba(255,255,255,0.58);margin-bottom:0.5rem;font-weight:500;}
+.slg input[type=range]{width:100%;-webkit-appearance:none;height:4px;background:rgba(255,255,255,0.15);border-radius:2px;outline:none;accent-color:var(--orange);}
+.slg input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--orange);border-radius:50%;cursor:pointer;border:2px solid #fff;}
+.slval{font-family:var(--fd);font-size:1.3rem;font-weight:800;color:var(--orange);margin-top:0.5rem;}
+.rcols{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+@media(max-width:600px){.rcols{grid-template-columns:1fr;}}
+.rcol{border-radius:16px;padding:2rem;}
+.rcol.before{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);}
+.rcol.after{background:rgba(232,82,26,0.12);border:1px solid rgba(232,82,26,0.3);}
+.rcol-title{font-size:0.73rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;margin-bottom:1.25rem;}
+.rcol.before .rcol-title{color:rgba(255,255,255,0.4);}
+.rcol.after .rcol-title{color:var(--orange);}
+.rstat{display:flex;justify-content:space-between;align-items:center;padding:0.55rem 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+.rstat:last-child{border-bottom:none;padding-bottom:0;}
+.rslabel{font-size:0.8rem;color:rgba(255,255,255,0.45);}
+.rsval{font-family:var(--fd);font-size:1.15rem;font-weight:800;color:#fff;}
+.rcol.after .rsval{color:var(--orange);}
+.roi-cta{text-align:center;margin-top:3rem;}
+
+/* TEMOIGNAGES */
+#temoignages{background:var(--white);}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:2.5rem;}
+@media(max-width:768px){.tgrid{grid-template-columns:1fr;}}
+.tcard{border-radius:14px;padding:1.7rem;border:1px solid #e5e7eb;background:var(--cream);position:relative;overflow:hidden;transition:transform 0.2s;}
+.tcard:hover{transform:translateY(-3px);}
+.tcard::before{content:'\201C';font-family:var(--fd);font-size:5rem;font-weight:800;color:var(--orange);opacity:0.14;position:absolute;top:-0.5rem;left:1rem;line-height:1;}
+.ttext{font-style:italic;font-size:0.87rem;color:var(--navy);line-height:1.75;margin-bottom:0.9rem;position:relative;z-index:1;}
+.tmeta{font-size:0.73rem;color:var(--mid);font-weight:500;border-top:1px solid #e5e7eb;padding-top:0.7rem;}
+.tdata{background:var(--navy);border-radius:14px;padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:center;}
+@media(max-width:600px){.tdata{grid-template-columns:1fr;}}
+.tdnum{font-family:var(--fd);font-size:2.8rem;font-weight:800;color:var(--orange);line-height:1;}
+.tdlabel{font-size:0.83rem;color:rgba(255,255,255,0.55);margin-top:0.25rem;line-height:1.5;}
+.tdright{font-size:0.88rem;color:rgba(255,255,255,0.65);line-height:1.75;}
+.tdright strong{color:var(--orange);}
+
+/* CTA FINAL */
+#cta-final{background:var(--navy);padding:7rem 2rem;}
+.cta-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+@media(max-width:768px){.cta-inner{grid-template-columns:1fr;gap:3rem;}}
+.cta-left .stitle{color:#fff;}
+.cta-left .ssub{color:rgba(255,255,255,0.5);}
+.cbullets{list-style:none;display:flex;flex-direction:column;gap:0.7rem;margin-top:1.75rem;}
+.cbullets li{display:flex;align-items:center;gap:0.7rem;font-size:0.87rem;color:rgba(255,255,255,0.65);}
+.cbullets li::before{content:'';width:6px;height:6px;min-width:6px;background:var(--orange);border-radius:50%;}
+.cform{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:2.5rem;}
+.cform h3{color:#fff;font-size:1.1rem;font-weight:500;margin-bottom:0.4rem;}
+.cform p{color:rgba(255,255,255,0.4);font-size:0.8rem;margin-bottom:1.5rem;}
+
+/* FOOTER */
+footer{background:#0F2237;padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+footer p{font-size:0.73rem;color:rgba(255,255,255,0.28);}
+footer a{color:var(--orange);text-decoration:none;font-size:0.73rem;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">Perrine <span>Biron</span></a>
+  <ul class="nav-links" id="navlinks">
+    <li><a href="#probleme">Le problème</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#aecf">Méthode</a></li>
+    <li><a href="#catalogue">Mécaniques</a></li>
+    <li><a href="#roi">Simulateur ROI</a></li>
+  </ul>
+  <a href="#cta-final" class="nav-cta">Télécharger →</a>
+  <div class="hamburger" id="hbg"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="grid-bg"></div>
+  <div style="width:100%;max-width:1100px;margin:0 auto;position:relative;z-index:1;">
+    <div class="hero-inner">
+      <div>
+        <div class="badge-pill"><div class="dot-pulse"></div>Livre blanc · 2025</div>
+        <h1 class="hero-title">
+          Votre stand attire<br>
+          <span class="accent">3 % des passants.</span>
+          <span class="dim">Voici comment dépasser les 20 %.</span>
+        </h1>
+        <p class="hero-sub">Le guide complet pour transformer votre stand en machine à leads grâce à la gamification — avec le cadre AECF, 10 mécaniques opérationnelles et un simulateur ROI.</p>
+        <a href="#quiz" class="btn-o">Tester mon stand maintenant →</a>
+      </div>
+      <div class="form-card rv d2">
+        <h3>Téléchargez le guide complet</h3>
+        <p>35 pages · Checklists · Templates · Fiches mécaniques</p>
+        <form onsubmit="formOK(this,event)">
+          <div class="fg"><input type="text" placeholder="Votre prénom" required></div>
+          <div class="fg"><input type="email" placeholder="Votre email pro" required></div>
+          <button type="submit" class="btn-full">Accéder au guide gratuit →</button>
+          <p class="form-note">Gratuit · Sans spam · Désabonnement en 1 clic</p>
+        </form>
+      </div>
+    </div>
+    <div class="metrics-bar">
+      <div class="metric rv d1"><span class="mnum">+40%</span><span class="mlabel">de leads qualifiés</span></div>
+      <div class="metric rv d2"><span class="mnum">3 sec</span><span class="mlabel">pour convaincre un passant</span></div>
+      <div class="metric rv d3"><span class="mnum">×3</span><span class="mlabel">de temps passé au stand</span></div>
+      <div class="metric rv d4"><span class="mnum">10</span><span class="mlabel">mécaniques opérationnelles</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEME -->
+<section id="probleme">
+  <div class="ctr">
+    <div class="rv"><span class="stag">Le diagnostic</span></div>
+    <h2 class="stitle rv"><span class="u">Reconnaissez-vous</span> votre stand ?</h2>
+    <div class="prob-grid">
+      <div class="rv">
+        <svg viewBox="0 0 360 300" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:360px;">
+          <rect x="20" y="270" width="320" height="8" rx="2" fill="#E5E7EB"/>
+          <rect x="55" y="75" width="250" height="195" rx="4" fill="#1A3A5C" opacity="0.07"/>
+          <rect x="120" y="94" width="120" height="36" rx="4" fill="#E5E7EB"/>
+          <text x="180" y="118" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="sans-serif">LOGO ICI</text>
+          <rect x="75" y="210" width="210" height="11" rx="3" fill="#D1D5DB"/>
+          <rect x="85" y="221" width="7" height="49" rx="2" fill="#D1D5DB"/>
+          <rect x="268" y="221" width="7" height="49" rx="2" fill="#D1D5DB"/>
+          <rect x="105" y="192" width="48" height="18" rx="2" fill="#93C5FD"/>
+          <rect x="107" y="188" width="48" height="18" rx="2" fill="#BFDBFE"/>
+          <rect x="109" y="184" width="48" height="18" rx="2" fill="#DBEAFE"/>
+          <text x="133" y="196" text-anchor="middle" fill="#1E40AF" font-size="7.5" font-family="sans-serif">Brochures</text>
+          <circle cx="190" cy="148" r="15" fill="#6B7280" opacity="0.28"/>
+          <rect x="178" y="164" width="22" height="36" rx="4" fill="#6B7280" opacity="0.28"/>
+          <path d="M176 176 Q190 170 204 176" stroke="#6B7280" stroke-width="2.5" fill="none" opacity="0.45"/>
+          <circle cx="242" cy="148" r="15" fill="#6B7280" opacity="0.28"/>
+          <rect x="230" y="164" width="22" height="36" rx="4" fill="#6B7280" opacity="0.28"/>
+          <rect x="246" y="178" width="9" height="13" rx="2" fill="#374151" opacity="0.55"/>
+          <text x="253" y="142" fill="#9CA3AF" font-size="9" font-family="sans-serif" opacity="0.65">z</text>
+          <text x="260" y="135" fill="#9CA3AF" font-size="11" font-family="sans-serif" opacity="0.45">z</text>
+          <text x="268" y="127" fill="#9CA3AF" font-size="13" font-family="sans-serif" opacity="0.3">z</text>
+          <rect x="97" y="143" width="56" height="40" rx="3" fill="#E5E7EB"/>
+          <polygon points="116,154 116,170 130,162" fill="#9CA3AF"/>
+          <circle cx="28" cy="232" r="9" fill="#E8521A" opacity="0.22"/>
+          <rect x="22" y="241" width="11" height="22" rx="3" fill="#E8521A" opacity="0.22"/>
+          <path d="M40 248 L52 248" stroke="#E8521A" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.45"/>
+          <polygon points="52,244 59,248 52,252" fill="#E8521A" opacity="0.45"/>
+          <text x="180" y="296" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="sans-serif" font-style="italic">Le stand fantôme : visible, mais invisible.</text>
+        </svg>
+      </div>
+      <div class="rv d1">
+        <ul class="prob-list">
+          <li class="prob-item"><div class="picon">✗</div><div class="ptxt"><strong>Pas de mécanique d'attraction</strong><span>Le visiteur ne sait pas pourquoi s'arrêter. Sans promesse claire, il passe son chemin en moins de 3 secondes.</span></div></li>
+          <li class="prob-item"><div class="picon">✗</div><div class="ptxt"><strong>Message trop générique</strong><span>« Solutions innovantes pour entreprises performantes » — ce slogan ne s'adresse à personne.</span></div></li>
+          <li class="prob-item"><div class="picon">✗</div><div class="ptxt"><strong>Équipe passive ou mal formée</strong><span>Des commerciaux qui attendent ne créent pas l'événement. L'approche froide échoue à 90 %.</span></div></li>
+          <li class="prob-item"><div class="picon">✗</div><div class="ptxt"><strong>Aucune expérience proposée</strong><span>La déco ne suffit pas. Sans activité ni interaction, le stand reste un meuble coûteux.</span></div></li>
+          <li class="prob-item"><div class="picon">✗</div><div class="ptxt"><strong>Pas de plan de conversion</strong><span>On perd 100 % des leads qu'on ne capture pas. Même les visiteurs intéressés repartent les mains vides.</span></div></li>
+        </ul>
+        <div class="qcard rv d2">
+          <p>« Difficile de se démarquer sur un salon si tout le monde présente plus ou moins les mêmes offres. Mon score de conversion actuel ? Je dirais 4 sur 10. »</p>
+          <cite>— Chef de projet communication commerciale, secteur bancaire</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="grid-bg" style="opacity:0.05;position:absolute;inset:0;"></div>
+  <div class="qwrap">
+    <div class="qhdr rv">
+      <span class="stag">🎮 Jeu n°1</span>
+      <h2 class="stitle">Votre stand est-il un stand fantôme ?</h2>
+      <p class="ssub">4 questions · Résultat immédiat · Diagnostic personnalisé</p>
+    </div>
+    <div class="prog-wrap rv">
+      <div class="prog-meta"><span id="qlabel">Question 1 sur 4</span><span id="qscore">Score : 0 / 8</span></div>
+      <div class="prog-track"><div class="prog-fill" id="pfill"></div></div>
+    </div>
+    <!-- Q1 -->
+    <div class="quiz-card active" id="qc1">
+      <p class="quiz-q"><span class="qnum">01 / 04</span>Quand un visiteur passe devant votre stand, que se passe-t-il le plus souvent ?</p>
+      <div class="opts">
+        <button class="opt" onclick="pick(this,1,2)">Il s'arrête spontanément, attiré par une animation ou une accroche forte</button>
+        <button class="opt" onclick="pick(this,1,1)">Il ralentit parfois si un commercial l'interpelle activement</button>
+        <button class="opt" onclick="pick(this,1,0)">Il passe sans s'arrêter dans la grande majorité des cas</button>
+        <button class="opt" onclick="pick(this,1,0)">Je n'ai pas vraiment mesuré cela</button>
+      </div>
+    </div>
+    <!-- Q2 -->
+    <div class="quiz-card" id="qc2">
+      <p class="quiz-q"><span class="qnum">02 / 04</span>Comment collectez-vous les coordonnées des visiteurs qui s'arrêtent ?</p>
+      <div class="opts">
+        <button class="opt" onclick="pick(this,2,2)">Via un dispositif gamifié — les données sont collectées pendant l'activité</button>
+        <button class="opt" onclick="pick(this,2,1)">Je demande leur carte de visite ou scanne leur badge</button>
+        <button class="opt" onclick="pick(this,2,0)">Je prends leurs coordonnées à la main</button>
+        <button class="opt" onclick="pick(this,2,0)">Je ne les collecte pas systématiquement</button>
+      </div>
+    </div>
+    <!-- Q3 -->
+    <div class="quiz-card" id="qc3">
+      <p class="quiz-q"><span class="qnum">03 / 04</span>Quel est votre plan de relance après le salon ?</p>
+      <div class="opts">
+        <button class="opt" onclick="pick(this,3,2)">E-mail automatique dans les 24h, segmenté selon l'intérêt détecté</button>
+        <button class="opt" onclick="pick(this,3,1)">J'envoie un e-mail collectif à tous mes contacts dans la semaine</button>
+        <button class="opt" onclick="pick(this,3,0)">Je recontacte les plus prometteurs quand j'ai le temps</button>
+        <button class="opt" onclick="pick(this,3,0)">Je n'ai pas de plan de relance structuré</button>
+      </div>
+    </div>
+    <!-- Q4 -->
+    <div class="quiz-card" id="qc4">
+      <p class="quiz-q"><span class="qnum">04 / 04</span>Avez-vous déjà utilisé la gamification sur votre stand ?</p>
+      <div class="opts">
+        <button class="opt" onclick="pick(this,4,2)">Oui, avec une mécanique liée à nos objectifs commerciaux</button>
+        <button class="opt" onclick="pick(this,4,1)">Oui, de façon expérimentale (Kahoot, roue de la fortune...)</button>
+        <button class="opt" onclick="pick(this,4,0)">Non, mais je suis prêt(e) à tester</button>
+        <button class="opt" onclick="pick(this,4,0)">Non et je ne vois pas vraiment l'intérêt</button>
+      </div>
+    </div>
+    <!-- RESULT -->
+    <div id="qresult">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="45"/><circle class="ring-fg" id="rfg" cx="50" cy="50" r="45"/></svg>
+        <div class="ring-label"><span id="rnum">0</span><small>/ 8</small></div>
+      </div>
+      <p class="rlevel" id="rlvl">DÉBUTANT</p>
+      <h3 class="rtitle" id="rtitle">Titre</h3>
+      <p class="rtext" id="rtext">Texte</p>
+      <div class="ract">
+        <a href="#cta-final" class="btn-o">Télécharger le guide →</a>
+        <button class="btn-ghost" onclick="resetQ()">Recommencer</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AECF -->
+<section id="aecf">
+  <div class="ctr">
+    <div class="rv"><span class="stag">Le cadre méthodologique</span></div>
+    <h2 class="stitle rv">Le modèle <span class="u">AECF</span> : votre recette</h2>
+    <p class="ssub rv">4 étapes. 4 objectifs. 1 système complet de conversion sur salon.</p>
+    <div class="aecf-grid">
+      <div class="acard rv d1"><span class="acard-bg">A</span><span class="aicon">👁</span><div class="aname">Attirer</div><p class="aobj">Déclencher l'arrêt du visiteur en moins de 3 secondes grâce à un signal fort qui crée curiosité ou promesse.</p><p class="akpi">KPI : <strong>taux d'arrêt ≥ 15 %</strong><br>Stand gamifié : 20–30 %</p></div>
+      <div class="acard rv d2"><span class="acard-bg">E</span><span class="aicon">💬</span><div class="aname">Engager</div><p class="aobj">Faire rester le visiteur 5 à 15 min dans une interaction structurée qui qualifie son profil.</p><p class="akpi">KPI : <strong>durée ≥ 7 min</strong><br>Taux de qualification : 60–80 %</p></div>
+      <div class="acard rv d3"><span class="acard-bg">C</span><span class="aicon">🎯</span><div class="aname">Convertir</div><p class="aobj">Transformer l'engagement en acte concret : coordonnées qualifiées, prise de RDV, offre acceptée.</p><p class="akpi">KPI : <strong>taux de RDV 25–45 %</strong><br>Sur leads qualifiés</p></div>
+      <div class="acard rv d4"><span class="acard-bg">F</span><span class="aicon">🔁</span><div class="aname">Fidéliser</div><p class="aobj">Prolonger l'expérience après le salon via une relance personnalisée basée sur les données du jeu.</p><p class="akpi">KPI : <strong>relance &lt; 48h</strong><br>Segmentée par niveau</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOGUE -->
+<section id="catalogue">
+  <div class="ctr">
+    <div class="rv"><span class="stag">🎮 Jeu n°2 — Explorez les mécaniques</span></div>
+    <h2 class="stitle rv">10 mécaniques <span class="u">prêtes à déployer</span></h2>
+    <p class="ssub rv">Survolez une carte pour voir l'exemple concret. Filtrez par objectif AECF.</p>
+    <div class="fbar rv">
+      <button class="fbtn active" data-f="all" onclick="flt(this,'all')">Toutes</button>
+      <button class="fbtn" data-f="Attirer" onclick="flt(this,'Attirer')">Attirer</button>
+      <button class="fbtn" data-f="Engager" onclick="flt(this,'Engager')">Engager</button>
+      <button class="fbtn" data-f="Convertir" onclick="flt(this,'Convertir')">Convertir</button>
+      <button class="fbtn" data-f="Fidéliser" onclick="flt(this,'Fidéliser')">Fidéliser</button>
+    </div>
+    <div class="mgrid rv">
+      <div class="mcard" data-c="Attirer Convertir"><div class="mfront"><span class="mico">🎡</span><div class="mname">Roue de la fortune</div><span class="mbadge bAE">Attirer · Convertir</span><div class="mbudget">150–800 €</div><p class="mbenefit">Attraction visuelle immédiate + collecte d'e-mails via promesse de récompense.</p></div><div class="mback"><p class="mbt">Exemple concret</p><p class="mex">Une agence RH : 180 e-mails en 2 jours, 43 RDV pris, 12 missions signées en 3 mois.</p></div></div>
+      <div class="mcard" data-c="Engager Convertir"><div class="mfront"><span class="mico">🧠</span><div class="mname">Quiz Expert</div><span class="mbadge bE">Engager · Convertir</span><div class="mbudget">300–1 500 €</div><p class="mbenefit">Qualifie le niveau de maturité et déclenche une conversation commerciale ciblée.</p></div><div class="mback"><p class="mbt">Exemple concret</p><p class="mex">Une ESN sur salon IT : quiz cyber — 70 % des participants découvrent leurs failles. Accroche commerciale parfaite.</p></div></div>
+      <div class="mcard" data-c="Attirer Engager"><div class="mfront"><span class="mico">⏱</span><div class="mname">Défi Chrono</div><span class="mbadge bAE">Attirer · Engager</span><div class="mbudget">100–600 €</div><p class="mbenefit">Animation visible et compétitive. Le classement attire, le défi engage.</p></div><div class="mback"><p class="mbt">Exemple concret</p><p class="mex">Éditeur RH : "Trouvez l'erreur dans ce bulletin de paie en 90 sec" — 220 leads en 3 jours, 85 % d'engagement.</p></div></div>
+      <div class="mcard" data-c="Attirer Fidéliser"><div class="mfront"><span class="mico">📸</span><div class="mname">Photobooth Gamifié</div><span class="mbadge bF">Attirer · Fidéliser</span><div class="mbudget">500–3 000 €</div><p class="mbenefit">Visibilité virale LinkedIn + capture d'e-mail naturelle via envoi de la photo.</p></div><div class="mback"><p class="mbt">Exemple concret</p><p class="mex">SaaS industriel : photobooth "Usine 4.0" → 15 000 impressions LinkedIn supplémentaires en 2 jours.</p></div></div>
+      <div class="mcard" data-c="Engager Fidéliser"><div class="mfront"><span class="mico">🗺</span><div class="mname">Passeport Salon</div><span class="mbadge bF">Engager · Fidéliser</span><div class="mbudget">50–300 €</div><p class="mbenefit">Parcours multi-étapes qui fait revenir le visiteur. L'effet Zeigarnik en action.</p></div><div class="mback"><p class="mbt">Exemple concret</p><p class="mex">Cabinet de conseil : passeport "Diagnostic 360°" en 4 étapes. Taux de conversion des compléteurs : 68 %.</p></div></div>
+      <div class="mcard" data-c="Engager Convertir"><div class="mfront"><span class="mico">🔐</span><div class="mname">Mini Escape Game</div><span class="mbadge bE">Engager · Convertir</span><div class="mbudget">1 000–5 000 €</div><p class="mbenefit">Expérience immersive 15–20 min. Les leads générés sont les plus qualifiés.</p></div><div class="mback"><p class="mbt">Exemple concret</p><p class="mex">Cybersécurité : "Stoppez la cyberattaque en 15 min" — 94 % acceptent un audit gratuit à la sortie.</p></div></div>
+      <div class="mcard" data-c="Attirer Engager"><div class="mfront"><span class="mico">🔍</span><div class="mname">Chasse au Trésor</div><span class="mbadge bA">Attirer · Engager</span><div class="mbudget">100–500 €</div><p class="mbenefit">Les visiteurs cherchent activement votre stand. Ces leads entrants sont plus chauds.</p></div><div class="mback"><p class="mbt">Exemple concret</p><p class="mex">Éditeur RH : 8 QR codes cachés = 340 participants, 67 démos acceptées en 2 semaines.</p></div></div>
+      <div class="mcard" data-c="Convertir"><div class="mfront"><span class="mico">🎁</span><div class="mname">Tirage au Sort VIP</div><span class="mbadge bC">Convertir</span><div class="mbudget">50–300 €</div><p class="mbenefit">+40 % de taux d'acceptation des RDV quand lié à un tirage exclusif.</p></div><div class="mback"><p class="mbt">Exemple concret</p><p class="mex">Fabricant médical : iPad à gagner pour tout RDV. Taux d'acceptation : 18 % → 52 %.</p></div></div>
+      <div class="mcard" data-c="Attirer Engager"><div class="mfront"><span class="mico">🏆</span><div class="mname">Leaderboard Temps Réel</div><span class="mbadge bA">Attirer · Engager</span><div class="mbudget">200–800 €</div><p class="mbenefit">Compétition sociale visible depuis l'allée — crée un flux continu de participants.</p></div><div class="mback"><p class="mbt">Exemple concret</p><p class="mex">Salon agroalimentaire : quiz sensoriel + leaderboard = 520 participants, 78 % de taux de génération de leads.</p></div></div>
+      <div class="mcard" data-c="Engager Convertir Fidéliser"><div class="mfront"><span class="mico">⭐</span><div class="mname">Pass VIP Progressif</div><span class="mbadge bE">Engager · Convertir · Fidéliser</span><div class="mbudget">400–1 200 €</div><p class="mbenefit">3 niveaux Bronze → Or. Chaque niveau débloque un avantage exclusif croissant.</p></div><div class="mback"><p class="mbt">Exemple concret</p><p class="mex">Éditeur logiciel : 87 Gold convertis en essai. 23 % devenus clients à 6 mois.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROI -->
+<section id="roi">
+  <div class="grid-bg" style="opacity:0.04;position:absolute;inset:0;"></div>
+  <div class="ctr rv" style="position:relative;z-index:1;">
+    <div class="roi-hdr">
+      <span class="stag">🎮 Jeu n°3 — Simulateur</span>
+      <h2 class="stitle">Calculez votre ROI <span style="color:var(--orange)">en 30 secondes</span></h2>
+      <p class="ssub">Ajustez les curseurs. Les résultats se mettent à jour en temps réel.</p>
+    </div>
+    <div class="sliders">
+      <div class="slg">
+        <label>Passants estimés devant votre stand</label>
+        <input type="range" id="slp" min="200" max="3000" step="50" value="1000" oninput="roi()">
+        <div class="slval" id="vp">1 000 passants</div>
+      </div>
+      <div class="slg">
+        <label>Budget total du salon (€)</label>
+        <input type="range" id="slb" min="3000" max="50000" step="500" value="18000" oninput="roi()">
+        <div class="slval" id="vb">18 000 €</div>
+      </div>
+    </div>
+    <div class="rcols">
+      <div class="rcol before">
+        <div class="rcol-title">Sans gamification</div>
+        <div class="rstat"><span class="rslabel">Visiteurs au stand</span><span class="rsval" id="bv">50</span></div>
+        <div class="rstat"><span class="rslabel">Leads qualifiés</span><span class="rsval" id="bl">14</span></div>
+        <div class="rstat"><span class="rslabel">RDV obtenus</span><span class="rsval" id="br">2</span></div>
+        <div class="rstat"><span class="rslabel">Ventes estimées</span><span class="rsval" id="bve">1</span></div>
+        <div class="rstat"><span class="rslabel">CA généré</span><span class="rsval" id="bc">3 000 €</span></div>
+        <div class="rstat"><span class="rslabel" style="color:#ef4444">ROI</span><span class="rsval" style="color:#ef4444" id="broi">-15 000 €</span></div>
+      </div>
+      <div class="rcol after">
+        <div class="rcol-title">Avec gamification</div>
+        <div class="rstat"><span class="rslabel">Visiteurs au stand</span><span class="rsval" id="av">200</span></div>
+        <div class="rstat"><span class="rslabel">Leads qualifiés</span><span class="rsval" id="al">130</span></div>
+        <div class="rstat"><span class="rslabel">RDV obtenus</span><span class="rsval" id="ar">45</span></div>
+        <div class="rstat"><span class="rslabel">Ventes estimées</span><span class="rsval" id="ave">13</span></div>
+        <div class="rstat"><span class="rslabel">CA généré</span><span class="rsval" id="ac">39 000 €</span></div>
+        <div class="rstat"><span class="rslabel">ROI</span><span class="rsval" id="aroi">+20 000 €</span></div>
+      </div>
+    </div>
+    <div class="roi-cta"><a href="#cta-final" class="btn-o" style="font-size:1rem;padding:14px 36px;">Télécharger le guide complet →</a></div>
+  </div>
+</section>
+
+<!-- TEMOIGNAGES -->
+<section id="temoignages">
+  <div class="ctr">
+    <div class="rv"><span class="stag">Terrain</span></div>
+    <h2 class="stitle rv">Ce que disent <span class="u">ceux qui font des salons</span></h2>
+    <div class="tgrid">
+      <div class="tcard rv d1"><p class="ttext">« Nous avons utilisé Kahoot. Ça rend l'expérience plus amusante et crée un sentiment de compétition. J'aurais aimé aller encore plus loin. »</p><div class="tmeta">Assistante chef de projets · Communication & Marketing</div></div>
+      <div class="tcard rv d2"><p class="ttext">« Nous avons essayé une roulette partenaires et un tirage au sort. Le retour des visiteurs sur le stand et la mémorisation de notre marque étaient clairement améliorés. »</p><div class="tmeta">Chargée de marketing · Distribution</div></div>
+      <div class="tcard rv d3"><p class="ttext">« Le photobooth a très bien marché pour attirer les visiteurs. Mais par manque de budget, nous n'avons pas pu récupérer les données automatiquement. C'est le détail qui change tout. »</p><div class="tmeta">Chargée de communication · Secteur Santé</div></div>
+    </div>
+    <div class="tdata rv">
+      <div><div class="tdnum">4 / 10</div><div class="tdlabel">Score de conversion moyen déclaré par les professionnels interrogés</div></div>
+      <div class="tdright"><strong>100 % des professionnels interrogés</strong> seraient prêts à tester la gamification si elle pouvait doubler leur taux d'engagement. La question n'est plus « est-ce que ça marche ? » — c'est <strong>« par où commencer ? »</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final">
+  <div class="cta-inner">
+    <div class="cta-left rv">
+      <span class="stag" style="color:var(--orange);border-color:rgba(232,82,26,0.4);">Passez à l'action</span>
+      <h2 class="stitle" style="color:#fff;margin-top:0.75rem;">Votre prochain salon peut être votre <span style="color:var(--orange)">meilleur investissement.</span></h2>
+      <p class="ssub">Il ne vous manque que la bonne mécanique, le bon script, et la bonne mesure.</p>
+      <ul class="cbullets">
+        <li>Le modèle AECF complet — Attirer, Engager, Convertir, Fidéliser</li>
+        <li>10 fiches mécaniques opérationnelles avec exemples chiffrés</li>
+        <li>Le plan d'action chronologique J-60 → J+30</li>
+        <li>Checklists prêtes à l'emploi + templates de relance</li>
+        <li>Le modèle de calcul du ROI avec exemple réaliste</li>
+      </ul>
+    </div>
+    <div class="cform rv d2">
+      <h3>Accédez au guide gratuit</h3>
+      <p>35 pages · PDF · Disponible immédiatement</p>
+      <form onsubmit="formOK(this,event)">
+        <div class="fg"><input type="text" placeholder="Votre prénom" required></div>
+        <div class="fg"><input type="email" placeholder="Votre email professionnel" required></div>
+        <button type="submit" class="btn-full">Recevoir le guide maintenant →</button>
+        <p class="form-note">Gratuit · Sans spam · Perrine Biron · 2025</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Perrine Biron — Gamification & Salons Professionnels</p>
+  <a href="#hero">Retour en haut ↑</a>
+</footer>
+
+<script>
+// NAV
+document.getElementById('hbg').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));
+
+// REVEAL
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');}),{threshold:0.1});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// QUIZ
+let ans=[null,null,null,null],cur=1;
+function pick(btn,q,pts){
+  document.getElementById('qc'+q).querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  ans[q-1]=pts;
+  setTimeout(()=>{
+    if(q<4){
+      document.getElementById('qc'+q).classList.remove('active');
+      document.getElementById('qc'+(q+1)).classList.add('active');
+      cur=q+1;
+      const s=ans.filter(a=>a!==null).reduce((a,b)=>a+(b||0),0);
+      document.getElementById('pfill').style.width=(((cur-1)/4)*100)+'%';
+      document.getElementById('qlabel').textContent='Question '+cur+' sur 4';
+      document.getElementById('qscore').textContent='Score : '+s+' / 8';
+    } else {
+      showRes();
+    }
+  },380);
+}
+function showRes(){
+  const sc=ans.reduce((a,b)=>a+(b||0),0);
+  document.getElementById('pfill').style.width='100%';
+  document.getElementById('qlabel').textContent='Terminé !';
+  document.getElementById('qscore').textContent='Score final : '+sc+' / 8';
+  document.querySelectorAll('.quiz-card').forEach(c=>c.classList.remove('active'));
+  const r=document.getElementById('qresult');
+  r.classList.add('show');
+  const circ=2*Math.PI*45;
+  setTimeout(()=>{document.getElementById('rfg').style.strokeDashoffset=(circ-(sc/8)*circ);},100);
+  let n=0;const iv=setInterval(()=>{n=Math.min(n+1,sc);document.getElementById('rnum').textContent=n;if(n>=sc)clearInterval(iv);},120);
+  let lvl,ttl,txt;
+  if(sc<=2){lvl='STAND FANTÔME';ttl='Votre stand a un potentiel énorme — inexploité';txt='Vous partez de la situation de 80 % des exposants. Chaque mécanique de ce guide peut multiplier vos résultats par 3 ou 4. Commencez par une seule : le Quiz Expert ou la Roue de la Fortune.';}
+  else if(sc<=5){lvl='EN TRANSITION';ttl='Vous avez les bases. Il manque la méthode.';txt='Vous avez déjà essayé des choses — c\'est un avantage. Ce qui manque, c\'est un cadre structuré. Le modèle AECF va transformer vos initiatives isolées en système de conversion cohérent.';}
+  else{lvl='STAND PERFORMANT';ttl='Vous êtes sur la bonne voie. Passez au niveau supérieur.';txt='Vous avez déjà compris l\'importance de l\'expérience visiteur. Le guide va vous donner les outils pour aller encore plus loin : simulateur ROI, fiches avancées, templates de relance segmentée.';}
+  document.getElementById('rlvl').textContent=lvl;
+  document.getElementById('rtitle').textContent=ttl;
+  document.getElementById('rtext').textContent=txt;
+}
+function resetQ(){
+  ans=[null,null,null,null];cur=1;
+  document.getElementById('qresult').classList.remove('show');
+  document.getElementById('rfg').style.strokeDashoffset='283';
+  document.querySelectorAll('.quiz-card').forEach(c=>{c.classList.remove('active');c.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));});
+  document.getElementById('qc1').classList.add('active');
+  document.getElementById('pfill').style.width='0%';
+  document.getElementById('qlabel').textContent='Question 1 sur 4';
+  document.getElementById('qscore').textContent='Score : 0 / 8';
+}
+
+// FILTER
+function flt(btn,cat){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.mcard').forEach(c=>{
+    c.classList.toggle('hidden',cat!=='all'&&!c.dataset.c.includes(cat));
+  });
+}
+
+// ROI
+function fmt(n){return Math.round(n).toLocaleString('fr-FR');}
+function feur(n){return Math.round(n).toLocaleString('fr-FR')+' €';}
+function roi(){
+  const p=+document.getElementById('slp').value;
+  const b=+document.getElementById('slb').value;
+  const pm=3000;
+  document.getElementById('vp').textContent=fmt(p)+' passants';
+  document.getElementById('vb').textContent=feur(b);
+  const bv=Math.round(p*0.05),bl=Math.round(bv*0.28),br=Math.round(bl*0.15),bve=Math.round(br*0.25),bc=bve*pm,broi=bc-b;
+  document.getElementById('bv').textContent=fmt(bv);
+  document.getElementById('bl').textContent=fmt(bl);
+  document.getElementById('br').textContent=fmt(br);
+  document.getElementById('bve').textContent=fmt(bve);
+  document.getElementById('bc').textContent=feur(bc);
+  const brel=document.getElementById('broi');
+  brel.textContent=(broi>=0?'+':'')+feur(broi);
+  brel.style.color=broi>=0?'#fff':'#ef4444';
+  const av=Math.round(p*0.20),al=Math.round(av*0.65),ar=Math.round(al*0.35),ave=Math.round(ar*0.30),ac=ave*pm,gc=Math.min(1000,b*0.055),aroi=ac-(b+gc);
+  document.getElementById('av').textContent=fmt(av);
+  document.getElementById('al').textContent=fmt(al);
+  document.getElementById('ar').textContent=fmt(ar);
+  document.getElementById('ave').textContent=fmt(ave);
+  document.getElementById('ac').textContent=feur(ac);
+  document.getElementById('aroi').textContent=(aroi>=0?'+':'')+feur(aroi);
+}
+roi();
+
+// FORMS
+function formOK(form,e){
+  e.preventDefault();
+  const btn=form.querySelector('button');
+  btn.textContent='Merci ! Le guide arrive dans votre boîte mail';
+  btn.style.background='#16a34a';
+  btn.disabled=true;
+}
+
+// NAV ACTIVE
+window.addEventListener('scroll',()=>{
+  let cur2='';
+  document.querySelectorAll('section[id]').forEach(s=>{if(window.scrollY>=s.offsetTop-80)cur2=s.id;});
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.style.color=a.getAttribute('href')==='#'+cur2?'var(--orange)':'rgba(255,255,255,0.65)';
+  });
+});
+</script>
+</body>
+</html>
